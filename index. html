@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kendra Shala Nagdevwadi</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #edf5ff;
+  color: #183153;
+  overflow: hidden;
+}
+
+header {
+  background: #075985;
+  color: white;
+  text-align: center;
+  padding: 18px;
+}
+
+header h1 {
+  font-size: clamp(22px, 4vw, 36px);
+}
+
+nav {
+  background: #0e7490;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+nav button {
+  border: 2px solid white;
+  background: transparent;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+nav button.active,
+nav button:hover {
+  background: white;
+  color: #075985;
+}
+
+.page {
+  display: none;
+  height: calc(100vh - 150px);
+  padding: 25px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.home h2 {
+  font-size: clamp(27px, 5vw, 48px);
+  color: #075985;
+  margin: 15px;
+}
+
+.home p {
+  font-size: 21px;
+}
+
+.school-image {
+  width: min(420px, 75vw);
+  height: 230px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 5px solid white;
+  box-shadow: 0 5px 18px #789;
+}
+
+h2.section-title {
+  color: #075985;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: min(260px, 30%);
+  min-width: 150px;
+  box-shadow: 0 3px 12px #ccd8e5;
+}
+
+.card h3 {
+  color: #0e7490;
+  margin-bottom: 12px;
+}
+
+.card p {
+  line-height: 1.7;
+}
+
+.event {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 8px;
+  width: min(550px, 90%);
+  box-shadow: 0 3px 10px #ccd8e5;
+  font-size: 18px;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #075985;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  font-size: 14px;
+}
+
+@media(max-width:600px) {
+  nav { gap: 5px; }
+  nav button { padding: 9px 11px; font-size: 12px; }
+  .page { padding: 12px; }
+  .card { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>KENDRA SHALA NAGDEWVADI</h1>
+  <p>Welcome to Our School</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage(0,this)">Home</button>
+  <button onclick="showPage(1,this)">Teachers</button>
+  <button onclick="showPage(2,this)">Functions</button>
+</nav>
+
+<!-- PAGE 1 -->
+<section class="page home active">
+  <h2>🏫 Kendra Shala Nagdevwadi</h2>
+
+  <img class="school-image"
+  src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900"
+  alt="School building">
+
+  <h2>ज्ञान हेच खरे धन!</h2>
+  <p>Learning Today, Leading Tomorrow</p>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <h2 class="section-title">Teachers & Classrooms</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>👩‍🏫 Teachers</h3>
+      <p>Teacher 1: Add Name</p>
+      <p>Teacher 2: Add Name</p>
+      <p>Teacher 3: Add Name</p>
+    </div>
+
+    <div class="card">
+      <h3>📚 Classrooms</h3>
+      <p>Well-equipped classrooms</p>
+      <p>Clean and friendly environment</p>
+      <p>Learning activities</p>
+    </div>
+
+    <div class="card">
+      <h3>🎓 Standards</h3>
+      <p>Standard 1</p>
+      <p>Standard 2</p>
+      <p>Standard 3</p>
+      <p>Standard 4</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <h2 class="section-title">🎉 School Functions</h2>
+
+  <div class="event">🇮🇳 Independence Day Celebration</div>
+  <div class="event">🇮🇳 Republic Day Celebration</div>
+  <div class="event">📖 Annual Gathering</div>
+  <div class="event">🎨 Sports and Cultural Activities</div>
+  <div class="event">🌳 Environment Day</div>
+</section>
+
+<footer>
+  <span id="pageNumber">Page 1</span>
+  | Kendra Shala Nagdevwadi | © 2026
+</footer>
+
+<script>
+function showPage(number, button) {
+  const pages = document.querySelectorAll(".page");
+  const buttons = document.querySelectorAll("nav button");
+
+  pages.forEach(page => page.classList.remove("active"));
+  buttons.forEach(btn => btn.classList.remove("active"));
+
+  pages[number].classList.add("active");
+  button.classList.add("active");
+
+  document.getElementById("pageNumber").textContent =
+    "Page " + (number + 1);
+}
+</script>
+
+</body>
+</html>
